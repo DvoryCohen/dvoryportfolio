@@ -242,6 +242,7 @@ html.fine .topnav a{cursor:pointer}
 .cvbtn{position:absolute;left:0;bottom:0;display:inline-flex;align-items:center;gap:10px;padding:5px 18px 5px 5px;border-radius:99px;background:#0A0A0A;color:#F2F5F3;text-decoration:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;pointer-events:auto;transition:transform .25s,opacity .4s}
 .cvbtn:hover{transform:translateY(-2px)}
 .cvbtn-c{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#0A0A0A;display:grid;place-items:center}.cvbtn-c svg{width:16px;height:16px}
+.nocv .cvbtn{display:none!important}
 #hero.is-card .cvbtn{pointer-events:none;opacity:0}
 html.fine .cvbtn{cursor:pointer}
 .ms-comp{background:radial-gradient(120% 90% at 50% 40%,#E6EFE6 0%,#C9DCCB 60%,#AFCBB3 100%)!important;overflow:hidden}
@@ -279,6 +280,7 @@ html.fine .cvbtn{cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}}
 </style>
+<script>(function(){var p=location.pathname.replace(/\/+$/,"");if(/\/work$/.test(p)){if(location.pathname.slice(-1)==="/")location.replace(p+location.search+location.hash);document.documentElement.classList.add("nocv")}})()</script>
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("intro")</script>
 </head>
 <body>
