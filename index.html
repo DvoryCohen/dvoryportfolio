@@ -180,15 +180,30 @@ body{margin:0;background:#351B29;color-scheme:dark;overflow-x:clip}
 .mob #pg{width:720px!important;height:1500px!important}
 #pg{touch-action:pan-y!important}.note{touch-action:none}
 .s a:not(.btn){color:inherit}.s a{text-decoration:none}
+
+/* intro, as on the original site */
+.s .name{transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.s .r1>.c{transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+html.intro .s .r1>.c:not(.hero){opacity:0;transform:translateY(16px)}
+html.intro .s .r1>.c.in{opacity:1;transform:none}
+html.intro .s .name{opacity:0;transform:translateY(46px)}
+html.intro.named .s .name{opacity:1;transform:none}
+html.intro .s .hi{clip-path:inset(-30% 100% -30% -5%)}
+html.intro.hiw .s .hi{clip-path:inset(-30% -5% -30% -5%);transition:clip-path 1.4s cubic-bezier(.45,0,.35,1)}
+/* page wipe into a project */
+#wipe{position:fixed;inset:0;z-index:9999;pointer-events:none;clip-path:inset(100% 0 0 0);display:flex;align-items:center;justify-content:center}
+#wipe i{width:64px;height:64px;background:#D7E05A;border-radius:0 0 0 22px;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+#wipe.on i{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){html.intro .s *{opacity:1!important;transform:none!important;clip-path:none!important}#wipe{display:none}}
 </style></head><body>
-<script>window.MOB=document.documentElement.clientWidth<760;window.SW=MOB?720:1440;window.SH=MOB?1500:1180;if(MOB)document.documentElement.classList.add("mob");addEventListener("resize",function(){if((document.documentElement.clientWidth<760)!==MOB&&!/^#(?!work|contact)./.test(location.hash))location.reload()});</script>
+<script>window.MOB=document.documentElement.clientWidth<760;window.SW=MOB?720:1440;window.SH=MOB?1500:1180;if(MOB)document.documentElement.classList.add("mob");if(!location.hash)document.documentElement.classList.add("intro");addEventListener("resize",function(){if((document.documentElement.clientWidth<760)!==MOB&&!/^#(?!work|contact)./.test(location.hash))location.reload()});</script>
 <div class="wrap" data-w="1440" data-h="822"><div class="stage"><div class="s" dir="ltr">
   <div class="pill"><span>UI/UX</span><span class="on">VISUAL COMMUNICATION</span></div>
   <div class="r1">
     <div class="c hero" style="background:#351B29;color:#E6E9DF;--mu:rgba(230,233,223,.6);--ink:#E6E9DF">
       <div class="lbl">Portfolio · 2026</div>
-      <div style="position:absolute;left:34px;bottom:356px;z-index:2;font-family:'Nothing You Could Do',cursive;font-size:64px;line-height:1;color:#E6E9DF;transform:rotate(-4deg)">Hi, I'm</div>
-      <img src="logo_sage_nodesc.png" style="position:absolute;left:34px;bottom:36px;height:334px">
+      <div style="position:absolute;left:34px;bottom:356px;z-index:2;font-family:'Nothing You Could Do',cursive;font-size:64px;line-height:1;color:#E6E9DF;transform:rotate(-4deg)" class="hi">Hi, I'm</div>
+      <img class="name" src="logo_sage_nodesc.png" style="position:absolute;left:34px;bottom:36px;height:334px">
     </div>
     <div class="c" style="grid-column:2/4;padding:26px 24px;">
       <div class="lbl">I design</div>
@@ -285,6 +300,7 @@ body{margin:0;background:#351B29;color-scheme:dark;overflow-x:clip}
  <div class="ct-r"><span class="ct-k"><span class="ct-dot"></span>Available for work</span>
  <nav class="ct-l" aria-label="Contact links"><a href="https://wa.me/972587766404" target="_blank" rel="noopener">WhatsApp <svg class="ar" viewBox="0 0 24 24" width=".9em" height=".9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em;flex:none"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a href="https://www.behance.net/6d62e575" target="_blank" rel="noopener">Behance <svg class="ar" viewBox="0 0 24 24" width=".9em" height=".9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em;flex:none"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a href="https://www.linkedin.com/in/dvory-cohen-3361183a3/" target="_blank" rel="noopener">LinkedIn <svg class="ar" viewBox="0 0 24 24" width=".9em" height=".9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em;flex:none"><path d="M7 17L17 7M8 7h9v9"/></svg></a><a href="cv-dvory-cohen.pdf" target="_blank" rel="noopener">CV <svg class="ar" viewBox="0 0 24 24" width=".9em" height=".9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em;flex:none"><path d="M7 17L17 7M8 7h9v9"/></svg></a></nav></div>
 </section>
+<div id="wipe" aria-hidden="true"><i></i></div>
 <div id="pv" hidden><a class="back" href="#work" id="pvback"><svg class="ar" viewBox="0 0 24 24" width=".9em" height=".9em" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-.12em;flex:none"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All work</a><span class="pvn" id="pvn"></span>
 <div class="pview" data-id="dvor" hidden>
 <section class="pg" style="padding-top:var(--g)">
@@ -611,8 +627,13 @@ function show(id){if(pv.hidden)homeY=scrollY;home.forEach(e=>e.style.display='no
   v.querySelectorAll('video').forEach(x=>{x.muted=true;x.play().catch(()=>{})})}
 function hide(){pv.hidden=true;home.forEach(e=>e.style.display='');document.body.style.backgroundColor='';scrollTo(0,homeY)}
 addEventListener('message',e=>{if(e.data==='dv-back')location.hash='work'});
-function route(){const id=location.hash.slice(1);if(C[id])show(id);else if(!pv.hidden)hide()}
-addEventListener('hashchange',route);route();
+const wipe=document.getElementById('wipe');let wiping=false;
+function wipeTo(id){if(wiping)return;wiping=true;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm){show(id);wiping=false;return}
+ wipe.style.background=C[id];wipe.classList.add('on');
+ const a=wipe.animate([{clipPath:'inset(100% 0 0 0 round 0 0 0 0)'},{clipPath:'inset(0 0 0 0 round 0 0 0 0)'}],{duration:520,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});
+ a.onfinish=()=>{show(id);setTimeout(()=>{wipe.classList.remove('on');const b=wipe.animate([{clipPath:'inset(0 0 0 0)'},{clipPath:'inset(0 0 100% 0)'}],{duration:560,easing:'cubic-bezier(.7,0,.25,1)',fill:'forwards'});b.onfinish=()=>{wiping=false}},140)}}
+function route(){const id=location.hash.slice(1);if(C[id]){if(pv.hidden)wipeTo(id);else show(id)}else if(!pv.hidden)hide()}
+addEventListener('hashchange',route);{const id=location.hash.slice(1);if(C[id])show(id)}
 document.getElementById('pvback').addEventListener('click',e=>{e.preventDefault();location.hash='work'});
 pv.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash=a.dataset.go}));
 const fc=document.querySelector('#ts .fc');
@@ -661,5 +682,13 @@ function rows(){if(pv.hidden)return;
 pv.querySelectorAll('img').forEach(i=>i.addEventListener('load',rows));pv.querySelectorAll('video').forEach(v=>v.addEventListener('loadedmetadata',rows));
 addEventListener('resize',rows);addEventListener('hashchange',()=>setTimeout(rows,30));setTimeout(rows,60);
 }
+</script>
+<script>
+(function(){const r=document.documentElement;if(!r.classList.contains('intro'))return;
+const cs=[...document.querySelectorAll('.s .r1>.c:not(.hero)')];
+cs.forEach((c,i)=>setTimeout(()=>c.classList.add('in'),320+i*140));
+setTimeout(()=>r.classList.add('named'),1000);
+setTimeout(()=>r.classList.add('hiw'),1700);
+setTimeout(()=>{r.classList.remove('intro','named','hiw');cs.forEach(c=>c.classList.remove('in'))},3400)})();
 </script>
 </body></html>
