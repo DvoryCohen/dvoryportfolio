@@ -689,12 +689,13 @@ function rows(){if(pv.hidden)return;
     for(let r=0;r<+sec.dataset.rows;r++){const row=kids.filter(k=>+k.dataset.r===r);
       const span=k=>k.classList.contains('span3')||k.classList.contains('next')?3:k.classList.contains('span2')||k.classList.contains('el-col')?2:1;
       const imgs=row.filter(k=>k.classList.contains('pi')&&k.querySelector('img,video'));const txt=row.filter(k=>!imgs.includes(k));
-      let tw=0;txt.forEach(k=>{const w=Math.min(W,col*span(k)+G*(span(k)-1));k.style.width=(w-.5)+'px';tw+=w});
+      const stack=imgs.length>=3&&txt.length&&W<1100;
+      let tw=0;txt.forEach(k=>{const w=stack?W:Math.min(W,col*span(k)+G*(span(k)-1));k.style.width=(w-.5)+'px';tw+=w});
       if(!imgs.length)continue;
-      const avail=W-tw-G*(row.length-1);let sr=0;imgs.forEach(k=>sr+=ratio(k.querySelector('img,video')));
+      const avail=stack?W-G*(imgs.length-1):W-tw-G*(row.length-1);let sr=0;imgs.forEach(k=>sr+=ratio(k.querySelector('img,video')));
       let h=avail/sr;const single=imgs.length===1&&row.length===1;if(!(single&&sr>=1)){const cap=innerHeight*.9;if(h>cap)h=cap}
       imgs.forEach(k=>{const m=k.querySelector('img,video'),w=h*ratio(m);k.style.width=(w-.5)+'px';m.style.width='100%';m.style.height=h+'px'});
-      txt.forEach(k=>{k.style.minHeight=h+'px'})}})}
+      txt.forEach(k=>{k.style.minHeight=stack?'0px':h+'px'})}})}
 pv.querySelectorAll('img').forEach(i=>i.addEventListener('load',rows));pv.querySelectorAll('video').forEach(v=>v.addEventListener('loadedmetadata',rows));
 addEventListener('resize',rows);addEventListener('hashchange',()=>setTimeout(rows,30));setTimeout(rows,60);
 }
