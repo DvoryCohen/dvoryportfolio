@@ -179,7 +179,7 @@ body{margin:0;background:#351B29;color-scheme:dark;overflow-x:clip}
 .mob .pill span{padding:7px 10px!important}
 .mob #pg{width:720px!important;height:1500px!important}
 #pg{touch-action:pan-y!important}.note{touch-action:none}
-.s a:not(.btn){color:inherit}.s a{text-decoration:none}
+.s a:not(.btn){color:inherit}.pill [data-tab]{cursor:pointer}.s a{text-decoration:none}
 
 /* intro, as on the original site */
 .s .name{transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
@@ -198,7 +198,7 @@ html.intro.hiw .s .hi{clip-path:inset(-30% -5% -30% -5%);transition:clip-path 1.
 </style></head><body>
 <script>window.MOB=document.documentElement.clientWidth<760;window.SW=MOB?720:1440;window.SH=MOB?1500:1180;if(MOB)document.documentElement.classList.add("mob");if(!location.hash)document.documentElement.classList.add("intro");addEventListener("resize",function(){if((document.documentElement.clientWidth<760)!==MOB&&!/^#(?!work|contact)./.test(location.hash))location.reload()});</script>
 <div class="wrap" data-w="1440" data-h="822"><div class="stage"><div class="s" dir="ltr">
-  <div class="pill"><span>UI/UX</span><span class="on">VISUAL COMMUNICATION</span></div>
+  <div class="pill"><span data-tab="uiux" role="button" tabindex="0">UI/UX</span><span class="on">VISUAL COMMUNICATION</span></div>
   <div class="r1">
     <div class="c hero" style="background:#351B29;color:#E6E9DF;--mu:rgba(230,233,223,.6);--ink:#E6E9DF">
       <div class="lbl">Portfolio · 2026</div>
@@ -609,6 +609,8 @@ function upd(){raf=0;const r=ts.getBoundingClientRect(),run=ts.offsetHeight-inne
   if(a!==cur){cur=a;li.forEach((l,i)=>l.classList.toggle('on',i===a));im.forEach((x,i)=>x.classList.toggle('on',i===a));
     ts.style.backgroundColor=D[a][2];ts.classList.toggle('lt',D[a][2]==='#BDBDBB'||D[a][2]==='#B1BBA4');tm.textContent=D[a][1];tp.style.opacity=0;setTimeout(()=>{tp.textContent=D[a][3];tp.style.opacity=1},200);ci.textContent=String(a+1).padStart(2,'0');fitF()}}
 li.forEach((l,i)=>l.addEventListener('click',()=>{const run=ts.offsetHeight-innerHeight;scrollTo({top:ts.offsetTop+run*i/(n-1),behavior:'smooth'})}));
+window.__toProj=i=>{const run=ts.offsetHeight-innerHeight;scrollTo({top:ts.offsetTop+run*i/(n-1)+2,behavior:'smooth'})};
+document.querySelectorAll('.pill [data-tab]').forEach(s=>s.addEventListener('click',()=>{if(s.dataset.tab==='uiux')__toProj(li.findIndex(l=>/Mashov/i.test(l.textContent)))}));
 
 addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
 }
